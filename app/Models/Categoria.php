@@ -19,4 +19,13 @@ class Categoria extends Model{
     public function productos(){
         return $this->hasMany(Producto::class, 'categoria_id');
     }
+
+    public function scopePadres($query){
+        return $query->whereNull('categoria_padre_id');
+    }
+
+    public function scopeSubcategorias($query){
+        return $query->whereNotNull('categoria_padre_id');
+    }
+
 }
