@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>City Farmac</title>
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+</head>
+<body>
+    <header>
+        <a href="{{ route('home') }}">
+            <img src="{{ asset('img/logo.jpg') }}" alt="Logo City Farmac">
+        </a>
+        <nav>
+            <a href="{{ route('home') }}">Inicio</a>
+            <a href="{{ route('productos.index') }}">Productos</a>
+            <a href="{{ route('contacto') }}">Contacto</a>
+            <a href="{{ route('admin.dashboard') }}">Panel Admin</a>
+        </nav>
+    </header>
+    <main>
+        <x-alert />
+        {{ $slot }}
+    </main>
+    <footer>
+        <p>© City Farmac {{ date('Y') }} Todos los derechos reservados</p>
+    </footer>
+</body>
+</html>
