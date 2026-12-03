@@ -1,58 +1,206 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# City Farmac
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Catálogo web de farmacia, perfumería y cuidado personal desarrollado con **Laravel 12**, **MySQL** y **Tailwind CSS 4** (vía Vite). Incluye un sitio público para navegar productos y un panel de administración para gestionar categorías, marcas, productos y comentarios.
 
-## About Laravel
+## Funcionalidades
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+### Sitio público
+- **Inicio**: muestra hasta 6 productos al azar entre los mejor ranqueados (top 10) y los destacados.
+- **Catálogo** (`/productos`): filtros por categoría / subcategoría y por marca, y ordenamiento por destacados, ranking o alfabético (A-Z / Z-A).
+- **Detalle de producto**: imagen, marca, modelo, descripción, ranking promedio y comentarios aprobados.
+- **Contacto**: formulario con validación (el envío es simulado, no manda mails reales).
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+### Panel de administración (`/admin`)
+- ABM de **categorías** con dos niveles (categoría principal y subcategorías).
+- ABM de **marcas**.
+- ABM de **productos** con subida de imagen y marca de "destacado".
+- **Moderación de comentarios**: aprobar / desaprobar, con filtro por estado y por producto.
+- Activar / inactivar categorías, marcas y productos (no se eliminan registros).
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+> Un producto solo es visible en el sitio público si está activo **y** su marca, su subcategoría y la categoría principal también están activas.
 
-## Learning Laravel
+> **Nota:** el panel de administración no tiene login, es accesible directamente desde `/admin`.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## Requisitos
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+- PHP 8.2 o superior
+- Composer
+- Node.js 20 o superior (incluye npm)
+- MySQL o MariaDB
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+Si usás **Laragon** (recomendado en Windows), ya trae todo lo anterior. Solo asegurate de tener MySQL iniciado.
 
-## Agentic Development
+## Instalación
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+### 1. Descargar el proyecto
+
+Cloná el repositorio o descargá el ZIP y descomprimilo. Con Laragon, lo ideal es dejarlo dentro de `C:\laragon\www\`.
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+git clone <URL-DEL-REPOSITORIO> city-farmac
+cd city-farmac
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+### 2. Instalar dependencias
 
-## Contributing
+```bash
+composer install
+npm install
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### 3. Configurar el entorno
 
-## Code of Conduct
+Copiá el archivo de ejemplo y generá la clave de la aplicación:
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+```bash
+# Windows (Laragon)
+copy .env.example .env
 
-## Security Vulnerabilities
+# Linux / macOS
+cp .env.example .env
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+php artisan key:generate
+```
 
-## License
+Abrí el archivo `.env` y verificá estas variables (los valores por defecto sirven para Laragon):
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=prod_web_segundo_parcial
+DB_USERNAME=root
+DB_PASSWORD=
+
+SESSION_DRIVER=file
+CACHE_STORE=file
+```
+
+> Es importante que `SESSION_DRIVER` y `CACHE_STORE` sean `file`. Con `database` la aplicación necesitaría tablas extra que este proyecto no crea.
+
+### 4. Crear la base de datos
+
+La base de datos tiene que existir antes de migrar. Podés crearla desde HeidiSQL / phpMyAdmin con el nombre que figura en `DB_DATABASE`, o desde la terminal:
+
+```bash
+mysql -u root -e "CREATE DATABASE IF NOT EXISTS prod_web_segundo_parcial CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
+```
+
+### 5. Migrar y cargar los datos de prueba
+
+```bash
+php artisan migrate:fresh --seed
+```
+
+Esto crea las tablas y carga:
+
+| Datos | Cantidad |
+|---|---|
+| Categorías principales | 3 (Farmacia, Perfumería, Cuidado Personal) |
+| Subcategorías | 6 |
+| Marcas | 5 |
+| Productos | 20 (3 inactivos) |
+| Comentarios | 30 (20 aprobados y 10 pendientes) |
+
+> No ejecutes `php artisan db:seed` varias veces sobre la misma base: duplica los registros. Para volver a empezar de cero usá siempre `php artisan migrate:fresh --seed`.
+
+### 6. Enlazar el almacenamiento de imágenes
+
+Las imágenes que se suben desde el panel se guardan en `storage/app/public`. Para que se puedan ver desde el navegador:
+
+```bash
+php artisan storage:link
+```
+
+> En Windows, si da error de permisos, abrí la terminal como administrador y volvé a ejecutarlo.
+
+Las imágenes de los productos de prueba y el logo se leen desde `public/img/`, por lo que esa carpeta debe estar presente (`logo.jpg`, `producto1.jpg` ... `producto6.jpg` y `producto7a20.jpg`).
+
+### 7. Compilar los estilos
+
+El proyecto usa Vite, así que es necesario compilar los assets antes de abrir el sitio. Elegí una opción:
+
+```bash
+# Opción A: compilación única (la más simple)
+npm run build
+
+# Opción B: modo desarrollo con recarga automática (dejar la terminal abierta)
+npm run dev
+```
+
+## Ejecución
+
+### Con Laragon
+
+1. Iniciá **Apache** y **MySQL** desde Laragon (botón *Iniciar todo*).
+2. Abrí el sitio en `http://nombre-de-la-carpeta.test` (Laragon crea el virtual host automáticamente). Por ejemplo, si la carpeta se llama `city-farmac`: `http://city-farmac.test`.
+
+### Con el servidor de Laravel
+
+```bash
+php artisan serve
+```
+
+El sitio queda disponible en `http://localhost:8000`.
+
+## Rutas principales
+
+| Ruta | Descripción |
+|---|---|
+| `/` | Inicio con productos destacados |
+| `/productos` | Catálogo con filtros y orden |
+| `/productos/{id}` | Detalle de un producto |
+| `/contacto` | Formulario de contacto |
+| `/admin` | Panel de administración |
+| `/admin/productos` | Gestión de productos |
+| `/admin/categorias` | Gestión de categorías y subcategorías |
+| `/admin/marcas` | Gestión de marcas |
+| `/admin/comentarios` | Moderación de comentarios |
+
+## Estructura del proyecto
+
+```
+app/
+├── Http/Controllers/
+│   ├── Admin/              # Controladores del panel (categorías, marcas, productos, comentarios)
+│   ├── HomeController.php
+│   ├── ProductoController.php
+│   └── ContactoController.php
+└── Models/                 # Categoria, Marca, Producto, Comentario
+database/
+├── migrations/             # categorias, marcas, productos, comentarios
+└── seeders/                # Datos de prueba
+resources/
+├── css/app.css             # Estilos (Tailwind 4 + CSS propio)
+└── views/
+    ├── admin/              # Vistas del panel
+    ├── public/             # Vistas del sitio público
+    └── components/         # Layouts y componentes (alert, rating, product-card)
+routes/web.php
+```
+
+## Solución de problemas
+
+| Problema | Solución |
+|---|---|
+| `Vite manifest not found` | Falta compilar los assets. Ejecutá `npm install` y luego `npm run build` (o `npm run dev`). |
+| `No application encryption key has been generated` | Ejecutá `php artisan key:generate`. |
+| `SQLSTATE[HY000] [1049] Unknown database` | La base de datos no existe. Crearla como se indica en el paso 4. |
+| `SQLSTATE[HY000] [2002] Connection refused` | MySQL no está iniciado. Iniciarlo desde Laragon. |
+| `Access denied for user 'root'` | Revisá `DB_USERNAME` y `DB_PASSWORD` en el `.env`. |
+| Las imágenes subidas no se ven | Ejecutá `php artisan storage:link`. |
+| `Class "..." not found` o falta la carpeta `vendor` | Ejecutá `composer install`. |
+| Cambié el `.env` y no toma los cambios | Ejecutá `php artisan config:clear`. |
+| La tabla `categorias` (u otra) aparece duplicada o vacía | Ejecutá `php artisan migrate:fresh --seed` y refrescá el cliente de base de datos. |
+
+## Tecnologías
+
+- [Laravel 12](https://laravel.com)
+- [MySQL](https://www.mysql.com)
+- [Tailwind CSS 4](https://tailwindcss.com)
+- [Vite](https://vitejs.dev)
+- [Laragon](https://laragon.org) como entorno de desarrollo
+
+## Licencia
+
+Proyecto académico basado en Laravel, distribuido bajo la [licencia MIT](https://opensource.org/licenses/MIT).
