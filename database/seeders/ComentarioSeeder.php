@@ -27,7 +27,6 @@ class ComentarioSeeder extends Seeder{
                 'email' => "cliente{$i}@ejemplo.com",
                 'comentario' => $textos[$i % count($textos)],
                 'ranking' => rand(1, 5),
-                'ip' => '127.0.0.1',
                 'aprobado' => $i <= 20, // 20 aprobados y 10 pendientes
                 'fecha_creacion' => now()
             ]);

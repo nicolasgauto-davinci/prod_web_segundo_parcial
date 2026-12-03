@@ -17,7 +17,6 @@ return new class extends Migration
             $table->string('email');
             $table->text('comentario');
             $table->tinyInteger('ranking');
-            $table->string('ip', 45);
             $table->boolean('aprobado')->default(false);
             $table->timestamp('fecha_creacion')->useCurrent();
             $table->foreignId('producto_id')->constrained('productos');

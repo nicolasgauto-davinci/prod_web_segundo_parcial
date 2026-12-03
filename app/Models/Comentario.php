@@ -5,7 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 class Comentario extends Model{
     protected $table = 'comentarios';
-    protected $fillable = ['email', 'comentario', 'ranking', 'ip', 'aprobado', 'fecha_creacion', 'producto_id'];
+    protected $fillable = ['email', 'comentario', 'ranking', 'aprobado', 'fecha_creacion', 'producto_id'];
     protected $casts = ['aprobado' => 'boolean', 'fecha_creacion' => 'datetime'];
 
     public function producto(){
