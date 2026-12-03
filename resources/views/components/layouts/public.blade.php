@@ -8,9 +8,7 @@
 </head>
 <body>
     <header>
-        <a href="{{ route('home') }}">
-            <img src="{{ asset('img/logo.jpg') }}" alt="Logo City Farmac">
-        </a>
+        <a href="{{ route('home') }}"><img class="logo" src="{{ asset('img/logo.jpg') }}" alt="Logo City Farmac"></a>
         <nav>
             <a href="{{ route('home') }}">Inicio</a>
             <a href="{{ route('productos.index') }}">Productos</a>

@@ -468,3 +468,7 @@ footer{
     font-size: 1rem;
     margin-top: 6px;
 }
+
+.boton-admin {
+    cursor: pointer;
+}
