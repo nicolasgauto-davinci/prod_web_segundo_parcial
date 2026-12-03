@@ -1,4 +1,4 @@
-<x-layouts.admin title="Modificar Marca">
+<x-layouts.admin title="Modificar Producto">
     <h1>Modificar producto {{ $producto->nombre }}</h1>
 
     <form action="{{ route('admin.productos.update', $producto) }}" method="POST" enctype="multipart/form-data">

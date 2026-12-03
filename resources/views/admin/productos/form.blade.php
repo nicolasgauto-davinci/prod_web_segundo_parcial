@@ -12,7 +12,7 @@
 </div>
 <div>
     <label for="precio">Precio</label><br>
-    <input type="number" name="precio" id="precio" value="{{ old('precio', $producto->precio ?? '') }}" ><br>
+    <input type="number" name="precio" id="precio" value="{{ old('precio', $producto->precio ?? '') }}" step="0.01" min="0.01" required><br>
 </div>
 <div>
     <label for="categoria_id">Categoría</label><br>
@@ -31,7 +31,7 @@
 </div>
 <div>
     <label for="marca_id">Marca</label><br>
-    <select name="marca_id" id="marca_id">
+    <select name="marca_id" id="marca_id" required>
         <option value="">Seleccione una marca</option>
         @foreach($marcas as $marca)
             <option value="{{ $marca->id }}" {{ old('marca_id', $producto->marca_id ?? '') == $marca->id ? 'selected' : '' }}>
@@ -42,7 +42,7 @@
 </div>
 <div>
     <label for="imagen">Imagen</label><br>
-    <input type="file" name="imagen" id="imagen" accept="image/*"><br>
+    <input type="file" name="imagen" id="imagen" accept="image/*" @required(! isset($producto))><br>
 </div>
 <div>
     <label for="destacado">Destacado</label>

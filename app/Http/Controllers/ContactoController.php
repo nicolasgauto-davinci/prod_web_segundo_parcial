@@ -13,7 +13,7 @@ class ContactoController extends Controller{
         $request->validate([
             'nombre' => 'required|string|max:120',
             'email' => 'required|email|max:120',
-            'telefono' => 'nullable|string|max:40',
+            'telefono' => 'required|string|max:40',
             'area' => 'required|string|max:80',
             'comentario' => 'required|string',
         ]);

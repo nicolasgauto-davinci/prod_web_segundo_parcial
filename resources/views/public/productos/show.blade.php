@@ -31,9 +31,6 @@
 
         @forelse ($producto->comentarios as $comentario)
             <article>
-                
-                <!--TENGO QUE REVISAR COMO MUESTRA ESTO EL RATING, SINO MODIFICARLO PARA QUE APAREZCA COMO ANTES-->
-            
                 <x-rating :valor="$comentario->ranking" />
                 <p><em>{{ $comentario->email }}</em> — <small>{{ $comentario->fecha_creacion?->format('d/m/Y H:i') }}</small></p>
                 <p>{{ $comentario->comentario }}</p>

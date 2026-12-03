@@ -22,10 +22,11 @@
                     <td>{{ $marca->activo ? 'Activa' : 'Inactiva' }}</td>
                     <td><a href="{{ route('admin.marcas.edit', $marca) }}">🖉</a></td>
                     <td>
-                        <form action="{{ route('admin.marcas.toggle', $marca) }}" method="POST"></form>
-                        @csrf
-                        @method('PATCH')
-                        <button type="submit" class="boton-admin">{{ $marca->activo ? 'Inactivar' : 'Activar' }}</button>
+                        <form action="{{ route('admin.marcas.toggle', $marca) }}" method="POST">
+                            @csrf
+                            @method('PATCH')
+                            <button type="submit" class="boton-admin">{{ $marca->activo ? 'Inactivar' : 'Activar' }}</button>
+                        </form>
                     </td>
                 </tr>
             @empty

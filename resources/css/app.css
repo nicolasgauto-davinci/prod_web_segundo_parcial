@@ -8,7 +8,9 @@
         'Segoe UI Symbol', 'Noto Color Emoji';
 }
 
-@view-transition
+@view-transition {
+    navigation: auto;
+}
 body {
     min-height: 100vh;
     display: flex;
@@ -389,7 +391,7 @@ form{
         height: 18vh;
         resize: vertical;
     }
-    input:not[type=checkbox], select{
+    input:not([type=checkbox]), select{
         width: 100%;
         padding: 8px;
         margin-top: 5px;
@@ -406,6 +408,25 @@ form{
 
 footer{
     background-color: #f2f2f2;
+}
+
+@media (width <= 900px) {
+    .productosDestacados, .productos {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .layout-productos {
+        flex-direction: column; 
+    }
+    
+    .menu-filtros {
+        width: 100%;
+        flex: auto;
+    }
+
+    .productosDestacados, .grilla-productos {
+        grid-template-columns: repeat(2, 1fr);
+    }
 }
 
 @media (width <= 600px){
@@ -425,25 +446,6 @@ footer{
     .tablaProductos th:first-child,
     .tablaProductos td:first-child {
         width: 15%;
-    }
-}
-
-@media (width <= 900px) {
-    .productosDestacados, .productos {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .layout-productos {
-        flex-direction: column; 
-    }
-    
-    .menu-filtros {
-        width: 100%;
-        flex: auto;
-    }
-
-    .productosDestacados, .grilla-productos {
-        grid-template-columns: repeat(2, 1fr);
     }
 }
 

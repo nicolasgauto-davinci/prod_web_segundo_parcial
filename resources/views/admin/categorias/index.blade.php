@@ -32,7 +32,11 @@
                     <td>{{ $categoria->nombre }}</td>
                     <td>{{ $categoria->activo ? 'Activa' : 'Inactiva' }}</td>
                     @if (!$padreActual)
-                        <td><a href="{{ route('admin.categorias.index', ['padre_id' => $categoria->id]) }}">Ver subcategorías</a></td>
+                        <td>
+                            <a href="{{ route('admin.categorias.index', ['padre_id' => $categoria->id]) }}">
+                                Ver subcategorías ({{ $categoria->subcategorias_count }})
+                            </a>
+                        </td>
                     @endif
                     <td><a href="{{ route('admin.categorias.edit', $categoria) }}">🖉</a></td>
                     <td>

@@ -1,6 +1,6 @@
 <x-layouts.admin title="Moderación de Comentarios">
     <h1>Moderación de Comentarios 
-        @if (request()->filled('nombre'))
+        @if ($productoFiltrado)
          — {{ $productoFiltrado->nombre }}
         @endif
     </h1>
