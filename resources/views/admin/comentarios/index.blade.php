@@ -36,6 +36,7 @@
                 <th>Mail</th>
                 <th>Ranking</th>
                 <th>Fecha</th>
+                <th>IP</th>
                 <th>Producto</th>
                 <th>Estado</th>
                 <th>🖉</th>
@@ -48,6 +49,7 @@
                     <td>{{ $comentario->email }}</td>
                     <td><x-rating :valor="$comentario->ranking" /></td>
                     <td>{{ $comentario->fecha_creacion?->format('d/m/Y H:i') }}</td>
+                    <td>{{ $comentario->ip }}</td>
                     <td>{{ $comentario->producto->nombre }}</td>
                     <td>{{ $comentario->aprobado ? 'Aprobado' : 'Pendiente' }}</td>
                     <td>
