@@ -10,7 +10,10 @@ class DatabaseSeeder extends Seeder{
             CategoriaSeeder::class,
             MarcaSeeder::class,
             ProductoSeeder::class,
-            ComentarioSeeder::class
+            ComentarioSeeder::class,
+            SeccionSeeder::class,
+            PerfilSeeder::class,
+            UsuarioSeeder::class
         ]);
     }
 }
