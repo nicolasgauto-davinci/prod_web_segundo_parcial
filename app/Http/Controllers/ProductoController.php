@@ -37,13 +37,11 @@ class ProductoController extends Controller{
             $query->where('marca_id', $request->integer('marca'));
         }
 
-        $query->orderByDesc('destacado');
-
         match ($request->get('orden')) {
-            'ranking_desc' => $query->orderByDesc('comentarios_avg_ranking'),
+            'ranking_desc' => $query->orderByDesc('comentarios_avg_ranking')->orderByDesc('id'),
             'alfabetico_asc' => $query->orderBy('nombre', 'asc'),
             'alfabetico_desc' => $query->orderBy('nombre', 'desc'),
-            default => $query->orderByDesc('id'),
+            default => $query->orderByDesc('destacado')->$query->orderByDesc('id'),
         };
 
         $productos = $query->get();
