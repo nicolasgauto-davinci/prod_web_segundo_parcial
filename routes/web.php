@@ -9,6 +9,7 @@ use App\Http\Controllers\Admin\ComentarioController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\MarcaController;
 use App\Http\Controllers\Admin\ProductoController as AdminProductoController;
+use App\Http\Controllers\AuthController;
 
 //sitio publico
 Route::get('/', [HomeController::class, 'index'])->name('home');
@@ -16,6 +17,13 @@ Route::get('/productos', [ProductoController::class, 'index'])->name('productos.
 Route::get('/productos/{id}', [ProductoController::class, 'show'])->name('productos.show');
 Route::get('/contacto', [ContactoController::class, 'index'])->name('contacto');
 Route::post('/contacto', [ContactoController::class, 'store'])->name('contacto.enviar');
+
+//autenticacion
+Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
+Route::post('/login', [AuthController::class, 'login'])->name('login.attempt');
+Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
+Route::post('/register', [AuthController::class, 'register'])->name('register.store');
+Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
 //admin
 Route::prefix('admin')->name('admin.')->group(function(){

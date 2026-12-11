@@ -16,6 +16,12 @@
             <a href="{{ route('admin.marcas.index') }}">Marcas</a>
             <a href="{{ route('admin.comentarios.index') }}">Comentarios</a>
             <a href="{{ route('home') }}">Ver sitio público</a>
+            @auth
+                <form action="{{ route('logout') }}" method="POST">
+                    @csrf
+                    <button type="submit" class="boton-admin">Cerrar Sesión ({{ Auth::user()->nombre }})</button>
+                </form>
+            @endauth
         </nav>
     </header>
     <main>

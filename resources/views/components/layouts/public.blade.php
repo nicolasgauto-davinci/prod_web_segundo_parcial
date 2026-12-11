@@ -13,7 +13,12 @@
             <a href="{{ route('home') }}">Inicio</a>
             <a href="{{ route('productos.index') }}">Productos</a>
             <a href="{{ route('contacto') }}">Contacto</a>
-            <a href="{{ route('admin.dashboard') }}">Panel Admin</a>
+            @auth
+                <a href="{{ route('admin.dashboard') }}">Panel Admin</a>
+            @else
+                <a href="{{ route('login') }}">Iniciar sesión</a>
+                <a href="{{ route('register') }}">Registrarse</a>
+            @endauth
         </nav>
     </header>
     <main>
