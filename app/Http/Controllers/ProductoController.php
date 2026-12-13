@@ -41,7 +41,7 @@ class ProductoController extends Controller{
             'ranking_desc' => $query->orderByDesc('comentarios_avg_ranking')->orderByDesc('id'),
             'alfabetico_asc' => $query->orderBy('nombre', 'asc'),
             'alfabetico_desc' => $query->orderBy('nombre', 'desc'),
-            default => $query->orderByDesc('destacado')->$query->orderByDesc('id'),
+            default => $query->orderByDesc('destacado')->orderByDesc('id'),
         };
 
         $productos = $query->get();
