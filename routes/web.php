@@ -10,6 +10,8 @@ use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\MarcaController;
 use App\Http\Controllers\Admin\ProductoController as AdminProductoController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\Admin\PerfilController;
+use App\Http\Controllers\Admin\UsuarioController;
 
 //sitio publico
 Route::get('/', [HomeController::class, 'index'])->name('home');
@@ -48,6 +50,16 @@ Route::prefix('admin')->name('admin.')->middleware('admin.auth')->group(function
     Route::middleware('admin.permiso:comentarios')->group(function () {
         Route::get('comentarios', [ComentarioController::class, 'index'])->name('comentarios.index');
         Route::patch('comentarios/{comentario}/toggle', [ComentarioController::class, 'toggle'])->name('comentarios.toggle');
+    });
+
+    Route::middleware('admin.permiso:perfiles')->group(function () {
+        Route::resource('perfiles', PerfilController::class)->parameters(['perfiles' => 'perfil'])->except(['show', 'destroy']);
+        Route::patch('perfiles/{perfil}/toggle', [PerfilController::class, 'toggle'])->name('perfiles.toggle');
+    });
+
+    Route::middleware('admin.permiso:usuarios')->group(function () {
+        Route::resource('usuarios', UsuarioController::class)->except(['show', 'destroy']);
+        Route::patch('usuarios/{usuario}/toggle', [UsuarioController::class, 'toggle'])->name('usuarios.toggle');
     });
 
 });
