@@ -7,7 +7,7 @@ use App\Models\Categoria;
 use App\Models\Marca;
 use App\Models\Producto;
 use Illuminate\Http\Request;
-use Illuminate\Validation\Rule;
+use App\Http\Requests\Admin\ProductoRequest;
 
 class ProductoController extends Controller{
     public function index(Request $request){
@@ -34,18 +34,8 @@ class ProductoController extends Controller{
         return view('admin.productos.create', compact('categoriasPadre', 'marcas'));
     }
 
-    public function store(Request $request){
-        $datos = $request->validate([
-            'nombre' => 'required|string|max:150',
-            'descripcion' => 'required|string',
-            'modelo' => 'required|string|max:100',
-            'precio' => 'required|numeric|gt:0',
-            'categoria_id' => ['required', Rule::exists('categorias', 'id')->whereNotNull('categoria_padre_id')],
-            'marca_id' => 'required|exists:marcas,id',
-            'imagen' => 'required|image|mimes:jpg,jpeg,png,webp|max:2048',
-            'destacado' => 'nullable|boolean',
-        ]);
-
+    public function store(ProductoRequest $request){
+        $datos = $request->validated();
         $datos['imagen'] = $request->file('imagen')->store('productos', 'public');
         $datos['destacado'] = $request->boolean('destacado');
 
@@ -62,22 +52,12 @@ class ProductoController extends Controller{
         return view('admin.productos.edit', compact('producto', 'categoriasPadre', 'marcas'));
     }
 
-    public function update(Request $request, Producto $producto){
-        $datos = $request->validate([
-            'nombre' => 'required|string|max:150',
-            'descripcion' => 'required|string',
-            'modelo' => 'required|string|max:100',
-            'precio' => 'required|numeric|gt:0',
-            'categoria_id' => ['required', Rule::exists('categorias', 'id')->whereNotNull('categoria_padre_id')],
-            'marca_id' => 'required|exists:marcas,id',
-            'imagen' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
-            'destacado' => 'nullable|boolean',
-        ]);
+    public function update(ProductoRequest $request, Producto $producto){
+        $datos = $request->validated();
 
-        if($request->hasFile('imagen')){
+        if ($request->hasFile('imagen')) {
             $datos['imagen'] = $request->file('imagen')->store('productos', 'public');
-        }
-        else{
+        } else {
             unset($datos['imagen']);
         }
 

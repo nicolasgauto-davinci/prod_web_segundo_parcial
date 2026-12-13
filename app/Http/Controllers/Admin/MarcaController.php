@@ -4,8 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Marca;
-use Illuminate\Http\Request;
-use Illuminate\Validation\Rule;
+use App\Http\Requests\Admin\MarcaRequest;
 
 class MarcaController extends Controller{
     public function index(){
@@ -16,12 +15,8 @@ class MarcaController extends Controller{
         return view('admin.marcas.create');
     }
 
-    public function store(Request $request){
-        $datos = $request->validate([
-            'nombre' => ['required', 'string', 'max:100', 'unique:marcas,nombre'],
-        ]);
-
-        Marca::create($datos);
+    public function store(MarcaRequest $request){
+        Marca::create($request->validated());
 
         return redirect()->route('admin.marcas.index')
         ->with('success', 'Marca creada correctamente');
@@ -31,12 +26,8 @@ class MarcaController extends Controller{
         return view('admin.marcas.edit', compact('marca'));
     }
 
-    public function update(Request $request, Marca $marca){
-        $datos = $request->validate([
-            'nombre' => ['required', 'string', 'max:100', Rule::unique('marcas', 'nombre')->ignore($marca->id)],
-        ]);
-
-        $marca->update($datos);
+    public function update(MarcaRequest $request, Marca $marca){
+        $marca->update($request->validated());
 
         return redirect()->route('admin.marcas.index')
         ->with('success', 'Marca actualizada correctamente');

@@ -5,7 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Categoria;
 use Illuminate\Http\Request;
-use Illuminate\Validation\Rule;
+use App\Http\Requests\Admin\CategoriaRequest;
 
 class CategoriaController extends Controller{
     public function index(Request $request){
@@ -29,33 +29,17 @@ class CategoriaController extends Controller{
         return view('admin.categorias.create', compact('categoriasPadre', 'padrePreseleccionado'));
     }
 
-    public function store(Request $request){
-        $padreId = $request->input('categoria_padre_id') ?: null;
-
-        $datos = $request->validate([
-            'categoria_padre_id' => [
-                'nullable',
-                Rule::exists('categorias', 'id')->whereNull('categoria_padre_id'),
-            ],
-            'nombre' => [
-                'required',
-                'string',
-                'max:100',
-                Rule::unique('categorias', 'nombre')->where(function ($q) use ($padreId) {
-                    return $padreId === null
-                        ? $q->whereNull('categoria_padre_id')
-                        : $q->where('categoria_padre_id', $padreId);
-                }),
-            ],
-        ]);
+    public function store(CategoriaRequest $request){
+        $datos = $request->validated();
 
         Categoria::create([
             'nombre' => $datos['nombre'],
-            'categoria_padre_id' => $padreId,
+            'categoria_padre_id' => $datos['categoria_padre_id'],
         ]);
 
-        return redirect()->route('admin.categorias.index', $padreId ? ['padre_id' => $padreId] : [])
-            ->with('success', 'Categoría creada correctamente.');
+        return redirect()
+        ->route('admin.categorias.index', $datos['categoria_padre_id'] ? ['padre_id' => $datos['categoria_padre_id']] : [])
+        ->with('success', 'Categoría creada correctamente');
     }
 
     public function edit(Categoria $categoria){
@@ -67,36 +51,17 @@ class CategoriaController extends Controller{
         return view('admin.categorias.edit', compact('categoria', 'categoriasPadre'));
     }
 
-    public function update(Request $request, Categoria $categoria){
-        $padreId = $request->input('categoria_padre_id') ?: null;
-
-        $datos = $request->validate([
-            'categoria_padre_id' => [
-                'nullable',
-                Rule::exists('categorias', 'id')->whereNull('categoria_padre_id'),
-                Rule::notIn([$categoria->id]),
-            ],
-            'nombre' => [
-                'required',
-                'string',
-                'max:100',
-                Rule::unique('categorias', 'nombre')
-                    ->ignore($categoria->id)
-                    ->where(function ($q) use ($padreId) {
-                        return $padreId === null
-                            ? $q->whereNull('categoria_padre_id')
-                            : $q->where('categoria_padre_id', $padreId);
-                    }),
-            ],
-        ]);
+    public function update(CategoriaRequest $request, Categoria $categoria){
+        $datos = $request->validated();
 
         $categoria->update([
             'nombre' => $datos['nombre'],
-            'categoria_padre_id' => $padreId,
+            'categoria_padre_id' => $datos['categoria_padre_id'],
         ]);
 
-        return redirect()->route('admin.categorias.index', $padreId ? ['padre_id' => $padreId] : [])
-            ->with('success', 'Categoria actualizada correctamente');
+        return redirect()
+        ->route('admin.categorias.index', $datos['categoria_padre_id'] ? ['padre_id' => $datos['categoria_padre_id']] : [])
+        ->with('success', 'Categoría actualizada correctamente');
     }
 
     public function toggle(Categoria $categoria){
