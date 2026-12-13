@@ -11,10 +11,9 @@
         <a href="{{ route('admin.dashboard') }}"><img class="logo" src="{{ asset('img/logo.jpg') }}" alt="Logo City Farmac"></a>
         <nav>
             <a href="{{ route('admin.dashboard') }}">Inicio</a>
-            <a href="{{ route('admin.productos.index') }}">Productos</a>
-            <a href="{{ route('admin.categorias.index') }}">Categorías</a>
-            <a href="{{ route('admin.marcas.index') }}">Marcas</a>
-            <a href="{{ route('admin.comentarios.index') }}">Comentarios</a>
+            @foreach ($menuAdmin ?? [] as $item)
+                <a href="{{ route($item['ruta']) }}">{{ $item['nombre'] }}</a>
+            @endforeach
             <a href="{{ route('home') }}">Ver sitio público</a>
             @auth
                 <form action="{{ route('logout') }}" method="POST">

@@ -26,20 +26,28 @@ Route::post('/register', [AuthController::class, 'register'])->name('register.st
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
 //admin
-Route::prefix('admin')->name('admin.')->group(function(){
+Route::prefix('admin')->name('admin.')->middleware('admin.auth')->group(function(){
 
     Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
 
-    Route::resource('categorias', CategoriaController::class)->except(['show', 'destroy']);
-    Route::patch('categorias/{categoria}/toggle', [CategoriaController::class, 'toggle'])->name('categorias.toggle');
+    Route::middleware('admin.permiso:categorias')->group(function () {
+        Route::resource('categorias', CategoriaController::class)->except(['show', 'destroy']);
+        Route::patch('categorias/{categoria}/toggle', [CategoriaController::class, 'toggle'])->name('categorias.toggle');
+    });
 
-    Route::resource('marcas', MarcaController::class)->except(['show', 'destroy']);
-    Route::patch('marcas/{marca}/toggle', [MarcaController::class, 'toggle'])->name('marcas.toggle');
+    Route::middleware('admin.permiso:marcas')->group(function () {
+        Route::resource('marcas', MarcaController::class)->except(['show', 'destroy']);
+        Route::patch('marcas/{marca}/toggle', [MarcaController::class, 'toggle'])->name('marcas.toggle');
+    });
 
-    Route::resource('productos', AdminProductoController::class)->except(['show', 'destroy']);
-    Route::patch('productos/{producto}/toggle', [AdminProductoController::class, 'toggle'])->name('productos.toggle');
+    Route::middleware('admin.permiso:productos')->group(function () {
+        Route::resource('productos', AdminProductoController::class)->except(['show', 'destroy']);
+        Route::patch('productos/{producto}/toggle', [AdminProductoController::class, 'toggle'])->name('productos.toggle');
+    });
 
-    Route::get('comentarios', [ComentarioController::class, 'index'])->name('comentarios.index');
-    Route::patch('comentarios/{comentario}/toggle', [ComentarioController::class, 'toggle'])->name('comentarios.toggle');
+    Route::middleware('admin.permiso:comentarios')->group(function () {
+        Route::get('comentarios', [ComentarioController::class, 'index'])->name('comentarios.index');
+        Route::patch('comentarios/{comentario}/toggle', [ComentarioController::class, 'toggle'])->name('comentarios.toggle');
+    });
 
 });

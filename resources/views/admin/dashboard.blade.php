@@ -1,11 +1,12 @@
 <x-layouts.admin title="Inicio">
     <h1>Panel de Administración</h1>
-    <p>Bienvenido al panel de admin.</p>
+    <p>Bienvenido, {{ Auth::user()->nombre }} ({{ Auth::user()->perfil->nombre }})</p>
 
     <section class="grid-admin-home">
-        <a href="{{ route('admin.productos.index') }}">Administrar Productos</a>
-        <a href="{{ route('admin.categorias.index') }}">Administrar Categorías</a>
-        <a href="{{ route('admin.marcas.index') }}">Administrar Marcas</a>
-        <a href="{{ route('admin.comentarios.index') }}">Moderar Comentarios</a>
+        @forelse ($menuAdmin ?? [] as $item)
+            <a href="{{ route($item['ruta']) }}">Administrar {{ $item['nombre'] }}</a>
+        @empty
+            <p>Tu perfil no tiene secciones habilitadas.</p>
+        @endforelse
     </section>
 </x-layouts.admin>

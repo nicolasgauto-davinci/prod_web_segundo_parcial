@@ -122,6 +122,12 @@ header nav a:hover {
     transform: scale(1.05);
 }
 
+header nav form {
+    width: auto;
+    max-width: none;
+    margin: 0;
+}
+
 footer {
     background-color: #f2f2f2;
     border-top: 1px solid #e0e0e0;
