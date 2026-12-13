@@ -24,14 +24,14 @@ class UsuarioSeeder extends Seeder
         Usuario::create([
             'nombre' => 'Moderador Comentarios City Farmac',
             'email' => 'moderador1@cityfarmac.com',
-            'password' => 'mod1234',
+            'password' => 'moder1234',
             'perfil_id' => $perfilModComentarios->id
         ]);
 
         Usuario::create([
             'nombre' => 'Moderador Productos City Farmac',
             'email' => 'moderador2@cityfarmac.com',
-            'password' => 'mod1234',
+            'password' => 'moder1234',
             'perfil_id' => $perfilModProductos->id
         ]);
     }
