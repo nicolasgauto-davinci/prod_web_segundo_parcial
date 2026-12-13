@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>City Farmac Admin</title>
+    <title>{{ $title ?? 'City Farmac' }} — City Farmac</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body>
