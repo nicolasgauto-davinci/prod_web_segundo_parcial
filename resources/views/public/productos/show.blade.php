@@ -42,28 +42,27 @@
     <br>
     <section class="form-comentario">
         <h3>Dejar un comentario</h3>
-        <form action="#" method="POST">
+        <form action="{{ route('productos.comentarios.store', $producto) }}" method="POST">
             @csrf
             <div>
-                <label for="email_comentario">Email</label>
-                <input type="email" id="email_comentario" name="email_comentario" placeholder="tumail@ejemplo.com" required>
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" value="{{ old('email') }}" placeholder="tumail@ejemplo.com" required>
             </div>
             <div>
-                <label for="texto_comentario">Comentario:</label><br>
-                <textarea id="texto_comentario" name="texto_comentario" rows="4" cols="50" placeholder="Escribe tu opinión sobre el producto..." required></textarea>
+                <label for="comentario">Comentario:</label><br>
+                <textarea id="comentario" name="comentario" {{ old('comentario') }} rows="4" cols="50" placeholder="Escribe tu opinión sobre el producto..." required></textarea>
             </div>
             <div>
                 <label for="ranking">Valoración (1 a 5)</label>
                 <select id="ranking" name="ranking" required>
                     <option value="">Selecciona una puntuación</option>
                     @for ($i = 5; $i >= 1; $i--)
-                        <option value="{{ $i }}">{{ $i }} {{ $i === 1 ? 'estrella' : 'estrellas' }}</option>
+                        <option value="{{ $i }}" @selected(old('ranking') == $i)>{{ $i }} {{ $i === 1 ? 'estrella' : 'estrellas' }}</option>
                     @endfor
                 </select>
             </div>
 
-            <!--No esta habilitado el boton ya que no es necesario que funcione el envio del formulario-->
-            <button type="submit" class="procesar" disabled>Enviar comentario</button>
+            <button type="submit" class="procesar">Enviar comentario</button>
         </form>
     </section>
 </x-layouts.public>

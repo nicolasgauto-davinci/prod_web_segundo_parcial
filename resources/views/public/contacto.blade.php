@@ -19,10 +19,9 @@
             <label for="area">Área</label>
             <select id="area" name="area" required>
                 <option value="">Selecciona un área</option>
-                <option value="ventas" @selected(old('area') === 'ventas')>Ventas y Pedidos</option>
-                <option value="farmacia" @selected(old('area') === 'farmacia')>Consultas Farmacéuticas</option>
-                <option value="perfumeria" @selected(old('area') === 'perfumeria')>Perfumería</option>
-                <option value="reclamos" @selected(old('area') === 'reclamos')>Atención al Cliente / Reclamos</option>
+                @foreach ($areas as $clave => $area)
+                    <option value="{{ $clave }}" @selected(old('area') === $clave)>{{ $area['nombre'] }}</option>
+                @endforeach
             </select>
         </div>
         <div>

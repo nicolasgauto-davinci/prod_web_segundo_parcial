@@ -6,6 +6,9 @@ use App\Models\Categoria;
 use App\Models\Marca;
 use App\Models\Producto;
 use Illuminate\Http\Request;
+use App\Http\Requests\StoreComentarioRequest;
+use App\Services\ComentarioService;
+use DomainException;
 
 class ProductoController extends Controller{
     public function index(Request $request){
@@ -61,6 +64,20 @@ class ProductoController extends Controller{
             abort(404);
         }
         return view('public.productos.show', compact('producto'));
+    }
+
+    public function storeComentario(StoreComentarioRequest $request, Producto $producto, ComentarioService $comentarioService){
+        if (!Producto::visibles()->whereKey($producto->id)->exists()) {
+            abort(404);
+        }
+
+        try {
+            $comentarioService->registrar($producto, $request->validated(), $request->ip());
+        } catch (DomainException $e) {
+            return back()->withInput()->with('error', $e->getMessage());
+        }
+
+        return back()->with('success', '¡Gracias! Tu comentario fue recibido y quedó pendiente de moderación');
     }
 
 }

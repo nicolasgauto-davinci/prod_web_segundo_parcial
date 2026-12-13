@@ -27,9 +27,9 @@ class ComentarioSeeder extends Seeder{
                 'email' => "cliente{$i}@ejemplo.com",
                 'comentario' => $textos[$i % count($textos)],
                 'ranking' => rand(1, 5),
-                'ip' => '127.0.0.1',
+                'ip' => "127.0.0.{$i}",
                 'aprobado' => $i <= 20, // 20 aprobados y 10 pendientes
-                'fecha_creacion' => now()
+                'fecha_creacion' => now()->subDays(2) // se restan dos dias a la fecha de creacion para probar la creacion de nuevos comentarios por ip
             ]);
         }
     }

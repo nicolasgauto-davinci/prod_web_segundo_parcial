@@ -19,6 +19,7 @@ Route::get('/productos', [ProductoController::class, 'index'])->name('productos.
 Route::get('/productos/{id}', [ProductoController::class, 'show'])->name('productos.show');
 Route::get('/contacto', [ContactoController::class, 'index'])->name('contacto');
 Route::post('/contacto', [ContactoController::class, 'store'])->name('contacto.enviar');
+Route::post('/productos/{producto}/comentarios', [ProductoController::class, 'storeComentario'])->name('productos.comentarios.store');
 
 //autenticacion
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');

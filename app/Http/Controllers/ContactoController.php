@@ -2,23 +2,19 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
+use App\Http\Requests\StoreContactoRequest;
+use App\Services\ContactoService;
 
 class ContactoController extends Controller{
     public function index(){
-        return view('public.contacto');
+        $areas = config('contacto.areas', []);
+
+        return view('public.contacto', compact('areas'));
     }
 
-    public function store(Request $request){
-        $request->validate([
-            'nombre' => 'required|string|max:120',
-            'email' => 'required|email|max:120',
-            'telefono' => 'required|string|max:40',
-            'area' => 'required|string|max:80',
-            'comentario' => 'required|string',
-        ]);
+    public function store(StoreContactoRequest $request, ContactoService $contactoService){
+        $contactoService->enviarConsulta($request->validated());
 
-        //Simulacion de envio del mensaje
         return back()->with('success', '¡Gracias por escribirnos! Tu consulta fue enviada correctamente.');
     }
 
