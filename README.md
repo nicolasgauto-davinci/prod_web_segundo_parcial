@@ -1,3 +1,6 @@
+Link al repositorio de GitHub:
+https://github.com/nicolasgauto-davinci/prod_web_segundo_parcial
+
 # City Farmac
 
 Sitio web y panel de administración para **City Farmac** (cadena de farmacias y perfumerías), desarrollado con **Laravel 12**, **MySQL** y **Tailwind CSS 4** (vía Vite).
